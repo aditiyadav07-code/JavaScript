@@ -57,7 +57,6 @@ JAVASCRIPT DATA TYPES
    - Returns the data type of a value.
 
 9. Node.js vs Browser:
-   - alert() and other browser-specific functions are 
-   not directly available in Node.js.
+   - alert() and other browser-specific functions are  not directly available in Node.js.
    - console.log() works in both environments.
 */
