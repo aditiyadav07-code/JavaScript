@@ -62,3 +62,35 @@ let gameCounter = 100
 gameCounter++;
 
 console.log(gameCounter);
+
+// link to study
+// https://tc39.es/ecma262/multipage/abstract-operations.html#sec-type-conversion
+
+/*
+TYPE CONVERSION & OPERATIONS
+
+1. Number(), String(), Boolean() explicitly convert data types.
+2. Invalid number conversions return NaN (Not a Number).
+3. NaN has the data type "number".
+
+4. Arithmetic operators:
+   + Addition, - Subtraction, * Multiplication
+   / Division, % Remainder, ** Exponentiation
+
+5. String concatenation:
+   - + joins strings.
+   - If a string appears first, subsequent + operations
+     perform concatenation.
+   - Parentheses control the order of evaluation.
+
+6. Unary + converts a value into a number.
+   Example: +"5" = 5
+
+7. Increment (++) increases by 1.
+   Decrement (--) decreases by 1.
+   - x++ : Post-increment (uses old value first).
+   - ++x : Pre-increment (increments first).
+
+8. == compares values with type conversion.
+   === compares both value and data type.
+*/

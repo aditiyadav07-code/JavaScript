@@ -37,10 +37,6 @@ JAVASCRIPT DATA TYPES
 2. JavaScript is case-sensitive.
    Example: `name` and `Name` are different variables.
 
-3. JavaScript has two categories of data types:
-   - Primitive: String, Number, BigInt, Boolean, Undefined, Null, Symbol.
-   - Non-Primitive: Objects (including Arrays and Functions).
-
 4. Number:
    - Supports both integers and decimal values.
    - Maximum safe integer: 2^53 - 1.
@@ -59,11 +55,9 @@ JAVASCRIPT DATA TYPES
 
 8. typeof:
    - Returns the data type of a value.
-   - typeof null returns "object" (a historical JavaScript behaviour).
-   - typeof undefined returns "undefined".
-   - typeof an array also returns "object".
 
 9. Node.js vs Browser:
-   - alert() and other browser-specific functions are not directly available in Node.js.
+   - alert() and other browser-specific functions are 
+   not directly available in Node.js.
    - console.log() works in both environments.
 */
