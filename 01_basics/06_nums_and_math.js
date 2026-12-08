@@ -31,8 +31,47 @@ console.log(Number.MAX_SAFE_INTEGER);
 
 // +++++++++++++ Maths +++++++++++++++++++++++++++++
 
-console.log(Math); // write this in console to see all function
+console.log(Math); // write this in console to see all functions/methods
 
 console.log(Math.abs(-8)); // makes -ve value +ve
 
 console.log(Math.round(4.7)); // round off
+
+console.log(Math.ceil(4.7)); // Rounds a number UP to the nearest integer
+
+console.log(Math.floor(4.7)); // Rounds a number DOWN to the nearest integer
+
+console.log(Math.max(4, 8, 2, 3));
+
+console.log(Math.min(4, 8, 2, 3));
+
+// frequently used -
+console.log(Math.random()); // gives a random number bw 0 and 1
+
+console.log((Math.random()*10) + 1); // *10 to get values bw 1 & 9
+// +1 to avoid getting 0
+
+console.log(Math.floor(Math.random()*10) + 1); // we usually round a number DOWN to the nearest integer
+
+// generic syntax/formula -
+const min = 10
+const max = 20
+
+console.log(Math.floor(Math.random() * (max - min + 1)) + min);
+// max - min => get range => + 1 to avoid getting 0 => + min to set starting no.
+
+/*
+IMPORTANT NUMBER & MATH NOTES
+
+1. Number.isInteger(value): Checks whether a value is an integer.
+2. Number.isNaN(value): Checks whether a value is NaN.
+3. Math.trunc(): Removes decimal digits without rounding.
+4. Math.sqrt(): Returns the square root.
+5. Math.pow(base, exponent): Returns base raised to a power.
+6. Math.random() returns a value >= 0 and < 1.
+
+IMPORTANT:
+- toFixed() and toPrecision() return strings.
+- Number.MAX_SAFE_INTEGER = 2^53 - 1.
+- Number.MIN_SAFE_INTEGER = -(2^53 - 1).
+*/
