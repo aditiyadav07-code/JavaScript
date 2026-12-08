@@ -31,3 +31,8 @@ console.log(Number.MAX_SAFE_INTEGER);
 
 // +++++++++++++ Maths +++++++++++++++++++++++++++++
 
+console.log(Math); // write this in console to see all function
+
+console.log(Math.abs(-8)); // makes -ve value +ve
+
+console.log(Math.round(4.7)); // round off
