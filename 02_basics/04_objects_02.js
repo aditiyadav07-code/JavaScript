@@ -10,11 +10,7 @@ googleUser.isLoggedIn = false
 
 console.log(googleUser);
 
-<<<<<<< HEAD
 // * Nested Object
-=======
-// Nested Object
->>>>>>> 4e250e3925cb1a730ed4f8b96428035f0a5f6ad3
 
 const regularUser = {
     email : "aditi@gmail.com",
