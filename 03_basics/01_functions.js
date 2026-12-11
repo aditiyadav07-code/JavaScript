@@ -143,3 +143,22 @@ console.log(returnSecondValue(myArray));
 
 //* we can also directly pass value as the actual array and call the function -
 console.log(returnSecondValue( [11, 22, 33, 44, 55] ));
+
+
+/*
+IMPORTANT FUNCTION NOTES
+
+1. Functions return undefined if no return statement is provided.
+
+2. return immediately exits the function.
+
+3. Default parameters are used when an argument is missing
+   or undefined, but not when null is passed.
+
+4. Rest parameter must always be the last parameter.
+
+5. Arguments are the actual values passed to a function;
+   parameters are the variables receiving those values.
+
+6. Functions can be stored in variables and passed as arguments.
+*/
