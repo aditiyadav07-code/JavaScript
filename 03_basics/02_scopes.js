@@ -76,3 +76,23 @@ console.log(addTwo(5)); // error, using function like this affect the o/p if its
 const addTwo = function(num) {
     return num + 2
 }
+
+
+/*
+IMPORTANT SCOPE NOTES
+
+1. Lexical Scope: Inner functions can access variables
+   from their outer scopes.
+
+2. Scope Chain: JavaScript searches for a variable in the
+   current scope, then outer scopes until found.
+
+3. Hoisting: JavaScript processes declarations before execution.
+   - Function declarations can be called before definition.
+   - let and const cannot be accessed before initialization
+     (Temporal Dead Zone).
+   - var is hoisted and initialized with undefined.
+
+4. Function expressions and arrow functions assigned to
+   const/let cannot be called before initialization.
+*/
