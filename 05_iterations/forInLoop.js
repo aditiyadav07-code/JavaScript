@@ -51,3 +51,20 @@ for (const key in map) {
 
 // to put loops on objects use -> for in
 // to put loops on arrays use -> for of (there's many more loop to use on arrays)
+
+
+/*
+IMPORTANT for...in NOTES
+
+1. for...in iterates over enumerable string-keyed properties,
+   including inherited enumerable properties.
+
+2. Object.hasOwn(object, key) checks whether a property
+   belongs directly to the object (not inherited).
+
+3. for...in is generally avoided for arrays.
+   Use for...of when you need array values.
+
+4. Map is not iterated using for...in or directly using
+   array-style object property iteration.
+*/
