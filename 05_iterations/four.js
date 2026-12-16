@@ -1,4 +1,4 @@
-// for of loop --
+// for in loop --
 
 // used to iterate over the enumerable properties of an object. It provides an easy way to access each key (property name) one by one
 
@@ -15,6 +15,35 @@ const myObject = {
 for(const key in myObject) {
     // console.log(key); // gives a list of all keys
     // console.log(myObject[key]); //gives corresponding values of all keys
+
     console.log(`${key} is the shortform of ${myObject[key]}`);
+}
+
+
+// for in loop on array --
+
+const programming = ["js", "cpp", "rb", "swift", "java"];
+
+for(const key in programming) {
+    // console.log(key); // gives key values of array (array index values)
+
+    // to get values of those keys -
+    // console.log(programming[key]);
     
+    console.log(`${key} :- ${programming[key]}`);
+    
+}
+//  Yes, arrays have keys too. Objects were actually designed for this reason—because an array's keys start from zero and are numbers by default. In an object, you can put whatever key you want. 
+
+
+// for in loop on map --
+
+const map = new Map()
+map.set('IN', "India")
+map.set('USA', "United States of America")
+map.set('Fr', "France")
+map.set('IN', "India")
+
+for (const key in map) {
+    console.log(key);  /
 }
