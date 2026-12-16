@@ -55,3 +55,18 @@ const myCoding = [
 myCoding.forEach( (item) => {
     console.log(item.languageName);
 } )
+
+
+/*
+IMPORTANT forEach NOTES
+
+1. forEach() executes a callback function for every array element.
+
+2. forEach() always returns undefined. It cannot create
+   a new array from the callback results.
+
+3. break and continue cannot be used directly inside forEach().
+   Use a regular for loop when early termination is needed.
+
+4. forEach() does not execute for empty array slots.
+*/
