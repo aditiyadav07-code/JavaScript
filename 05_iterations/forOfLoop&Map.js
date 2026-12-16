@@ -89,7 +89,7 @@ for (const [key, value] of myObject) {   // Error: myObject is not iterable
 /*
 IMPORTANT NOTES
 
-1. for...of works with iterable values like arrays, strings and Maps.
+*1. for...of works with iterable values like arrays, strings and Maps.
    Plain objects are not directly iterable.
 
 2. Map vs Object:

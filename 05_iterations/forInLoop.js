@@ -45,5 +45,9 @@ map.set('Fr', "France")
 map.set('IN', "India")
 
 for (const key in map) {
-    console.log(key);  /
+    console.log(key);  // o/p: ntg/blank
 }
+// Map is not iterable here in -> for-in
+
+// to put loops on objects use -> for in
+// to put loops on arrays use -> for of (there's many more loop to use on arrays)
