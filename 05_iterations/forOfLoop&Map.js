@@ -84,3 +84,24 @@ for (const [key, value] of myObject) {   // Error: myObject is not iterable
 }
 
 // maps are iterable, to iterate objects, there are different methods than above
+
+
+/*
+IMPORTANT NOTES
+
+1. for...of works with iterable values like arrays, strings and Maps.
+   Plain objects are not directly iterable.
+
+2. Map vs Object:
+   - Map allows keys of any data type.
+   - Object keys are strings or Symbols.
+   - Map has a built-in size property.
+
+3. Map methods:
+   - clear() : Removes all entries.
+   - keys()  : Returns all keys.
+   - values(): Returns all values.
+   - entries(): Returns all key-value pairs.
+
+4. Map keys are unique. Setting an existing key updates its value.
+*/
