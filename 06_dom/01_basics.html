@@ -10,14 +10,76 @@ console.log(document.baseURI);  you can access many things this way-->
 <!-- document.getElementById("firstHeading").innerHTML = "<h1>Aditi Yadav</h2>"; -> .getElementById() here is method and .innerHTML = " " is used to manipulate the element. -->
 
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>DOM Basics</title>
-    </head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>DOM learning</title>
+    <style>
+        .bg-black{
+            background-color: #212121;
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="bg-black">
+    <div >
+        <h1  id="title" class="heading">DOM learning on Chai aur code <span style="display: none;">test text</span></h1>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <input type="password" name="" id="">
 
-    <body>
-        <h1 class="heading">Learning DOM</h1>
-        <p class="para1">Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati, sequi deserunt temporibus non illo repellat earum iste assumenda necessitatibus, vitae eius perferendis exercitationem unde nesciunt ex, maxime repellendus dolorem dolore?</p>
-    </body>
+        <ul>
+            <li class="list-item">one</li>
+            <li class="list-item">two</li>
+            <li class="list-item">three</li>
+            <li class="list-item">four</li>
+        </ul>
+    </div>
+</body>
 </html>
+
+
+<!-- 
+
+* • Methods (Selecting Elements) --
+
+.getElementById() :
+
+document.getElementById("title"); // gets you the HTML element with the id "title"
+
+
+* • Properties & Methods (Accessing/Modifying Element Data) --
+
+.innerHTML — gets or sets the HTML markup inside an element :
+
+document.getElementById("title").id; // gets you the id value ("title")
+
+document.getElementById("title").className; // gets you the class value (not "class", because class is a reserved keyword in JS)
+
+document.getElementById("title").getAttribute("class"); // gets you the VALUE of the "class" attribute
+
+document.getElementById("title").setAttribute("class", "test"); // overrides the previous attribute VALUE and sets a new value ("test") 
+
+
+what more --
+
+const title = document.getElementById("title");
+
+// styling --
+
+title.style.backgroundColor = "red"
+title.style.padding = "15px";
+title.style.borderRadius = "15px";
+
+// content --
+
+title.textContent  // to get content
+title.innerHTML  // to get content
+title.innerText  // to get content
+-->
+
+
+in the comments, ive written lil notes, can you refine it and give it all in one single comment note. dont miss out even 1 thing
