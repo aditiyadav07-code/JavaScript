@@ -44,41 +44,160 @@ console.log(document.baseURI);  you can access many things this way-->
 
 <!-- 
 
-* • Methods (Selecting Elements) --
+// 1. (Methods) Selecting Elements (By ID) --
 
-.getElementById() :
+// Gets the HTML element with the id "title"
+document.getElementById("title");
 
-document.getElementById("title"); // gets you the HTML element with the id "title"
-
-
-* • Properties & Methods (Accessing/Modifying Element Data) --
-
-.innerHTML — gets or sets the HTML markup inside an element :
-
-document.getElementById("title").id; // gets you the id value ("title")
-
-document.getElementById("title").className; // gets you the class value (not "class", because class is a reserved keyword in JS)
-
-document.getElementById("title").getAttribute("class"); // gets you the VALUE of the "class" attribute
-
-document.getElementById("title").setAttribute("class", "test"); // overrides the previous attribute VALUE and sets a new value ("test") 
-
-
-what more --
-
+// Store the selected element in a variable for easy reuse
 const title = document.getElementById("title");
 
-// styling --
 
-title.style.backgroundColor = "red"
+// 2. Accessing & Modifying Attributes (Properties & Methods) --
+
+// Gets the id value -> "title"
+document.getElementById("title").id;
+
+// Gets the class value (uses 'className', NOT 'class', because 'class' is a reserved keyword in JS)
+document.getElementById("title").className;
+
+// Gets the VALUE of a specific attribute (e.g., "class")
+document.getElementById("title").getAttribute("class");
+
+// Overrides the previous attribute VALUE and sets a new one ("test")
+document.getElementById("title").setAttribute("class", "test");
+
+
+// 3. Styling Elements (Inline CSS) --
+
+title.style.backgroundColor = "red";
 title.style.padding = "15px";
 title.style.borderRadius = "15px";
 
-// content --
 
-title.textContent  // to get content
-title.innerHTML  // to get content
-title.innerText  // to get content
+// 4. Accessing & Modifying Content --
+
+title.textContent; // Gets/sets ALL text inside the element (including hidden text)
+title.innerText;   // Gets/sets only the VISIBLE text rendered on the screen
+title.innerHTML;   // Gets/sets the HTML markup (tags + text) inside the element
+
+
+// HTML: <h1 id="title">Hello <span style="display: none;">Hidden</span> <b>World</b>!</h1>
+
+const title = document.getElementById("title");
+
+// 1. innerText -> Returns ONLY visible text on screen (respects CSS, ignores display: none, slower)
+console.log(title.innerText);   // Output: "Hello World!"
+
+// 2. textContent -> Returns ALL raw text in DOM (ignores CSS, includes hidden text & spaces, fastest)
+console.log(title.textContent); // Output: "Hello Hidden World!"
+
+// 3. innerHTML -> Returns FULL HTML markup including tags (use only when tags are needed, XSS risk)
+console.log(title.innerHTML);   // Output: "Hello <span style="display: none;">Hidden</span> <b>World</b>!"
+
+
+// 5. Basic querySelector (Selects FIRST match) --
+
+document.querySelector("h2");                       // By tag name 
+-> <h2>Lorem ipsum dolor sit.</h2>
+document.querySelector("#title");                   // By ID (#) 
+-> <h1 id="title" class="heading">…</h1>
+document.querySelector(".heading");                 // By class (.) 
+-> <h1 id="title" class="heading">…</h1>
+document.querySelector('input[type="password"]');   // By attribute 
+-> <input type="password" name id>
+document.querySelector('p:first-child');            // By CSS pseudo-class 
+-> first <p> inside its parent
+
+
+// 6. Chaining & Manipulating Elements --
+
+// Select the first <ul> on the page
+const myul = document.querySelector('ul');
+
+// Select the first <li> inside that specific <ul>
+const trunGreen = myul.querySelector('li');
+
+// Apply inline CSS styles
+trunGreen.style.backgroundColor = "green";
+trunGreen.style.padding = "10px";
+
+// Read and overwrite the visible text
+trunGreen.innerText;          // Output: 'one'
+trunGreen.innerText = "five"; // Updates text on page to 'five'
+
+
+// 7. querySelectorAll & NodeList --
+
+const tempLiList = document.querySelectorAll('li');
+// Output: NodeList(4) [li.list-item, li.list-item, li.list-item, li.list-item]
+// -> Similar to an array, NOT a pure Array (NodeList) -> we can't use .map() on this
+
+tempLiList.style.color = 'green';     // -> Doesn't work on NodeList
+tempLiList[0].style.color = 'green';  // -> Works on NodeList
+
+const myH1 = document.querySelectorAll('h1');
+myH1.style.color = 'green';           // -> Won't work even though it has only one element
+myH1[0].style.color = 'green';        // -> Works on NodeList
+
+
+// 8. Looping on a NodeList (forEach) --
+
+// tempLiList -> NodeList(4) [li.list-item, li.list-item, li.list-item, li.list-item]
+
+// We can perform a forEach loop on a NodeList:
+tempLiList.forEach(function (l) {
+    l.style.backgroundColor = 'pink';
+});
+
+// -> We mostly use forEach loop on a NodeList
+// -> To use .map() and other array methods -> convert NodeList to an Array
+
+// => NodeList[], HTMLCollection[], and Array[] are THREE DIFFERENT things
+
+
+// 9. HTMLCollection --
+
+const tempClassList = document.getElementsByClassName('list-item');
+// Output: HTMLCollection(4) [li.list-item, li.list-item, li.list-item, li.list-item]
+
+// Won't work:
+tempClassList.forEach(function (l) {
+    console.log(l);
+});
+
+// -> We cannot perform forEach loop on an HTMLCollection
+// -> Will have to convert HTMLCollection to an Array to use the loop
+
+
+// 10. Convert HTMLCollection to an Array --
+
+Array.from(tempClassList);
+// -> Converts HTMLCollection to an Array: (4) [li.list-item, li.list-item, li.list-item, li.list-item]
+
+// Stored converted array:
+const myConvertedArray = Array.from(tempClassList);
+
+// Now we can perform loops on it and it will work:
+myConvertedArray.forEach(function (li) {
+    li.style.backgroundColor = 'orange';
+});
+
+
+// 11. NodeList vs HTMLCollection vs Array --
+
+// 1. NodeList: Array-like list of DOM nodes (from querySelectorAll). Static; has .forEach(), no .map()/.filter().
+// 2. HTMLCollection: Live, array-like list of HTML elements only (from getElementsByClassName). No array methods at all.
+// 3. Array: Standard JS list supporting all methods (.forEach(), .map(), .filter(), etc.).
+
+
+// Key Rules --
+
+// • NodeList != Array: Supports .forEach(), but convert first to use .map()/.filter().
+// • No direct styling: Collections lack .style (even with 1 item). Use index: myH1[0].style...
+// • HTMLCollection loops: Has no .forEach()—calling it throws a TypeError.
+// • Conversion: Array.from(collection) or [...collection] converts both into a real Array.
+
 -->
 
 
