@@ -99,6 +99,10 @@ console.log(title.innerHTML);   // Output: "Hello <span style="display: none;">H
 
 // 5. Basic querySelector (Selects FIRST match) --
 
+// querySelector() and querySelectorAll() are built-in JavaScript DOM methods used to find and grab HTML elements from a webpage using standard CSS selectors.
+
+// Unlike older methods like getElementById() or getElementsByClassName(), they accept any valid CSS selector as a string—meaning you can target tags ('h1'), classes ('.btn'), IDs ('#header'), attributes ('input[type="password"]'), or nested combinations ('ul li:first-child').
+
 document.querySelector("h2");                       // By tag name 
 -> <h2>Lorem ipsum dolor sit.</h2>
 document.querySelector("#title");                   // By ID (#) 
