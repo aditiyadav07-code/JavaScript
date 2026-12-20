@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM with CAC</title>
+</head>
+<body style = "background-color: #000000; color: #ffffff">
+    <div class="parent">
+        <!-- this is a comment -->
+        <div class="day">Monday</div>  
+        <div class="day">Tuesday</div>
+        <div class="day">Wednesday</div>
+        <div class="day">Thursday</div>
+    </div>
+</body>
+
+<script>
+
+    // DOM Traversing (Parent, Child & Sibling)
+
+    // 1. Parent to Children --
+
+    const parent = document.querySelector('.parent');
+    // console.log(parent);                  // -> <div class="parent">...</div>
+    // console.log(parent.children);         // -> HTMLCollection(4) [div.day, div.day, ...]
+    // console.log(parent.children[1]);      // -> <div class="day">Tuesday</div>
+    // console.log(parent.children[1].innerHTML); // -> "Tuesday"
+
+    // Looping through HTMLCollection (use standard for loop since .forEach doesn't work directly)
+    for (let i = 0; i < parent.children.length; i++) {
+        console.log(parent.children[i].innerHTML); // Prints Monday, Tuesday, Wednesday, Thursday
+    }
+
+    // Styling a specific child
+    parent.children[1].style.color = "red";        // Changes "Tuesday" text color to red
+
+    // Useful First & Last Child Properties (Ignores text/comments, grabs HTML elements only)
+    console.log(parent.firstElementChild);         // -> <div class="day">Monday</div>
+    console.log(parent.lastElementChild);          // -> <div class="day">Thursday</div>
+
+
+    // 2. Child to Parent --
+
+    const dayOne = document.querySelector('.day'); // Selects the first match (Monday)
+    console.log(dayOne);                           // -> <div class="day">Monday</div>
+    console.log(dayOne.parentElement);             // -> <div class="parent">...</div>
+
+
+    // 3. Sibling to Sibling --
+
+    console.log(dayOne.nextElementSibling);        // -> <div class="day">Tuesday</div>
+    // Must know: You can also move backward!
+    console.log(dayOne.nextElementSibling.previousElementSibling); // -> <div class="day">Monday</div>
+
+
+    // 4. childNodes (The Full DOM Tree) --
+
+    console.log("NODES : ", parent.childNodes);    // -> NodeList(11) [text, comment, text, div.day, ...]
+
+    // Why length is 11 instead of 4:
+    // -> In the DOM, every single line break (pressing Enter) is treated as a 'text' node.
+    // -> Multiple consecutive blank lines are still collapsed and counted as just ONE 'text' node.
+    // -> HTML comments (<!-- -->) are also counted as 'comment' nodes (which adds 1 comment + 1 line break = +2).
+
+
+    // Must-Know Traversing Rules (Avoid Bugs!)
+
+    // • Always use the "Element" versions:
+    //   Use .firstElementChild, .lastElementChild, .nextElementSibling, .previousElementSibling, .parentElement.
+    //   If you drop the word "Element" (e.g., .firstChild or .nextSibling), JS will likely grab an invisible
+    //   line-break 'text' node or a 'comment' instead of your HTML tag!
+
+    // • Boundary returns are null:
+    //   Calling .previousElementSibling on the first child or .nextElementSibling on the last child returns null.
+
+    // • .children vs .childNodes:
+    //   - .children   -> Returns an HTMLCollection of HTML tags ONLY (best for everyday UI work).
+    //   - .childNodes -> Returns a NodeList of EVERYTHING (tags + text/line breaks + comments).
+
+</script>
+
+</html>
+
+
+<!-- 
+DOM TRAVERSING -
+
+1. HTMLCollection and NodeList are collection objects, not arrays.
+   Convert them using Array.from() or [...collection] to use array methods.
+
+2. .children and .childNodes return live collections:
+   Changes to the DOM can automatically update their contents.
+
+3. .querySelector() returns only the first matching element.
+   .querySelectorAll() returns all matching elements as a static NodeList.
+
+4. .innerHTML returns or modifies HTML content, whereas
+   .textContent works with text content only. 
+-->
