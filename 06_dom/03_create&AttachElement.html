@@ -10,77 +10,66 @@
     
 </body>
 <script>
-    
-    // DOM Manipulation: Creating & Attaching Elements --
+      
+   // Creating a new element --
+   const div = document.createElement('div');
+   console.log(div);
 
-    // 1. Creating a New Element --
-    // Creates an HTML element node in memory (not visible on the page yet)
-    const div = document.createElement('div');
-    console.log(div); // Output: <div></div>
+   div.className = "main";
 
+   div.id = Math.round(Math.random() * 10 + 1);
 
-    // 2. Setting Attributes & Properties --
+   div.setAttribute("key", "value"); // can set custom attribute
+   // preferred more as className and innerText overrides value, setAttribute directly sets value and saves 2 round trip of getting and then setting value
 
-    // Sets the 'class' attribute (uses 'className' because 'class' is a reserved JS keyword)
-    div.className = "main";
+   div.style.backgroundColor = "brown";
 
-    // Sets a dynamic/random 'id' attribute between 1 and 11
-    div.id = Math.round(Math.random() * 10 + 1);
+   div.style.padding = "15px";
 
-    // Sets a custom or standard attribute using ("attributeName", "attributeValue")
-    div.setAttribute("key", "value"); 
-    // -> Why setAttribute() is preferred: Properties like .className or .innerText first fetch the existing value and then overwrite it (2 round trips). setAttribute() directly sets the value in 1 step, making it more optimized.
+   // div.innerText = "Sunshine through the rain";
+   const addText = document.createTextNode("Sunshine through the rain"); // more optimized way to add text
 
+   // to display this div which is a child, we gotta append it to the parent --
 
-    // 3. Styling the Element (Inline CSS) --
-    div.style.backgroundColor = "brown";
-    div.style.padding = "15px";
+   div.appendChild(addText); // appends text to div
 
-
-    // 4. Adding Text Content --
-
-    // Less optimized way (fetches and overwrites existing text):
-    // div.innerText = "Sunshine through the rain";
-
-    // More optimized way (creates a standalone text node directly in memory):
-    const addText = document.createTextNode("Sunshine through the rain");
-
-
-    // 5. Appending & Attaching to the DOM (Making it Visible) --
-    // Elements created in JS stay in memory until attached to the live document tree
-
-    // Step A: Append the text node (child) inside the created div (parent)
-    div.appendChild(addText);
-
-    // Step B: Append the complete div (child) into the webpage's <body> (parent)
-    document.body.appendChild(div);
-
-
-    // Creating & Attaching Elements: Absolute Must-Knows --
-
-    // 1. append() vs. appendChild() --
-    // appendChild(node) -> 1 Node only (no strings).
-    // append(node, "text") -> Multiple nodes + raw strings allowed.
-    div.append("Hello ", spanElement);
-
-
-    // 2. Placement Control --
-    // parent.append(el)  -> End (last child)
-    // parent.prepend(el) -> Start (first child)
-    // target.before(el) / target.after(el) -> Next to a sibling
-    existingDiv.after(newDiv);
-
-
-    // 3. textContent vs. innerText --
-    // Always prefer textContent (faster; doesn't trigger CSS layout recalculation).
-    div.textContent = "Fast text";
+   // attaching to the document --
+   document.body.appendChild(div); // appends div to the document body
 
 </script>
 </html>
 
 
+<!-- DOM Manipulation: Creating & Attaching Elements --
+
+1. Creating Elements
+document.createElement() creates an element in memory; not visible until attached to DOM.
+
+2. Attributes & Properties
+.className / .id → Set class and ID.
+.setAttribute(name, value) → Sets an HTML attribute.
+
+3. Styling
+.style → Applies inline CSS.
+CSS properties use camelCase (background-color → backgroundColor).
+
+4. Adding Text
+document.createTextNode() → Creates a text node.
+.innerText → Gets/sets visible text.
+.textContent → Gets/sets all text, including hidden text.
+
+5. Appending Elements
+.appendChild(node) → Appends one node.
+.append(...nodes) → Appends multiple nodes or strings.
+
+6. textContent vs innerText
+textContent is generally faster and doesn't consider CSS visibility.
+innerText considers rendered/visible text. 
+-->
+
+
 <!-- 
-DOM ELEMENT CREATION - EXTRA NOTES
+DOM ELEMENT CREATION -
 
 1. document.createElement() creates an element in memory.
    It becomes part of the webpage only after being appended.

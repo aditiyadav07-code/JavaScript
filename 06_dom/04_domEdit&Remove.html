@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Edit & Remove</title>
+</head>
+<body>
+    <ul class="language">
+        <li>JavaScript</li>
+    </ul>
+</body>
+<script>
+
+    // basic way & not optimized --
+    function addLanguage(langName) {
+        const li = document.createElement('li');  // created li element
+        li.innerHTML = `${langName}`;  // gotten text
+        document.querySelector('.language').appendChild(li);  // appended child to class language
+    }
+    addLanguage("Python");
+    addLanguage("TypeScript");
+
+    // optimized way -- because you don't have to traverse the tree again & again
+    function addOptiLang(langName) {
+        const li = document.createElement('li');
+        li.appendChild(document.createTextNode(langName));
+        document.querySelector('.language').appendChild(li);
+    }
+    addOptiLang('golang');
+
+    //Edit values --
+    const secondLang = document.querySelector("li:nth-child(2)")  // :nth-child() starts counting at 1 
+     console.log(secondLang);
+
+    // secondLang.innerHTML = "Mojo"  // not optimized
+
+    const newli = document.createElement('li');
+
+    newli.textContent = 'Mojo';
+    secondLang.replaceWith(newli);
+
+    // edit (more example) --
+    const firstLang = document.querySelector("li:first-child");
+    firstLang.outerHTML = '<li>TypeScript</li>';
+
+    // remove values --
+    const lastLang = document.querySelector('li:last-child');
+    lastLang.remove();
+
+</script>
+</html>
+
+<!-- 
+DOM Edit & Remove --
+
+• Add Elements: Use document.createTextNode() + .appendChild() instead of .innerHTML to avoid HTML parsing and DOM re-traversal.
+
+• Select Children (1-based): li:first-child (1st), li:nth-child(2) (2nd), li:last-child (last).
+
+• Edit / Replace: Use oldEl.replaceWith(newEl) for clean swaps, or el.outerHTML to replace the entire element including tags.
+
+• Remove: Use el.remove() to delete the element from the DOM.
+
+• Final Output: [TypeScript, Mojo, TypeScript]
+Would you like to move on to JavaScript Events (addEventListener) next, or put these notes inside a copyable plain-text block? 
+-->
+
+<!-- 
+DOM EDIT & REMOVE --
+
+1. innerHTML parses the supplied string as HTML, whereas
+   textContent treats it as plain text. Prefer textContent
+   when inserting user-provided text to avoid XSS risks.
+
+2. replaceWith() replaces an element with another node or text.
+   The original element is removed from the DOM.
+
+3. outerHTML replaces the element itself, including its
+   opening and closing tags. It does not update the old
+   JavaScript variable referencing that element.
+
+4. remove() detaches an element from the DOM but does not
+   necessarily destroy the object or its JavaScript references. 
+-->
