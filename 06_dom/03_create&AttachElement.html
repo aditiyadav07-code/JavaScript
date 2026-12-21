@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creating & Attaching Elements</title>
+</head>
+<body style="background-color: #212121; color: #fff;">
+    
+</body>
+<script>
+    
+    // DOM Manipulation: Creating & Attaching Elements --
+
+    // 1. Creating a New Element --
+    // Creates an HTML element node in memory (not visible on the page yet)
+    const div = document.createElement('div');
+    console.log(div); // Output: <div></div>
+
+
+    // 2. Setting Attributes & Properties --
+
+    // Sets the 'class' attribute (uses 'className' because 'class' is a reserved JS keyword)
+    div.className = "main";
+
+    // Sets a dynamic/random 'id' attribute between 1 and 11
+    div.id = Math.round(Math.random() * 10 + 1);
+
+    // Sets a custom or standard attribute using ("attributeName", "attributeValue")
+    div.setAttribute("key", "value"); 
+    // -> Why setAttribute() is preferred: Properties like .className or .innerText first fetch the existing value and then overwrite it (2 round trips). setAttribute() directly sets the value in 1 step, making it more optimized.
+
+
+    // 3. Styling the Element (Inline CSS) --
+    div.style.backgroundColor = "brown";
+    div.style.padding = "15px";
+
+
+    // 4. Adding Text Content --
+
+    // Less optimized way (fetches and overwrites existing text):
+    // div.innerText = "Sunshine through the rain";
+
+    // More optimized way (creates a standalone text node directly in memory):
+    const addText = document.createTextNode("Sunshine through the rain");
+
+
+    // 5. Appending & Attaching to the DOM (Making it Visible) --
+    // Elements created in JS stay in memory until attached to the live document tree
+
+    // Step A: Append the text node (child) inside the created div (parent)
+    div.appendChild(addText);
+
+    // Step B: Append the complete div (child) into the webpage's <body> (parent)
+    document.body.appendChild(div);
+
+
+    // Creating & Attaching Elements: Absolute Must-Knows --
+
+    // 1. append() vs. appendChild() --
+    // appendChild(node) -> 1 Node only (no strings).
+    // append(node, "text") -> Multiple nodes + raw strings allowed.
+    div.append("Hello ", spanElement);
+
+
+    // 2. Placement Control --
+    // parent.append(el)  -> End (last child)
+    // parent.prepend(el) -> Start (first child)
+    // target.before(el) / target.after(el) -> Next to a sibling
+    existingDiv.after(newDiv);
+
+
+    // 3. textContent vs. innerText --
+    // Always prefer textContent (faster; doesn't trigger CSS layout recalculation).
+    div.textContent = "Fast text";
+
+</script>
+</html>
+
+
+<!-- 
+DOM ELEMENT CREATION - EXTRA NOTES
+
+1. document.createElement() creates an element in memory.
+   It becomes part of the webpage only after being appended.
+
+2. appendChild() moves an existing node; it doesn't create a copy.
+   Appending an existing element elsewhere moves it from its old parent.
+
+3. DocumentFragment is useful for grouping multiple nodes before
+   inserting them. It reduces repeated DOM insertions, but doesn't
+   guarantee only one browser reflow or repaint.
+
+4. setAttribute() is not universally faster than property assignment.
+   Choose based on the attribute and situation. 
+-->
