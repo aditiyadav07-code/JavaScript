@@ -1,0 +1,19 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;  /*keeps an element's total width and height locked at the exact size you set by forcing any padding and borders to push inward instead of making the box bigger. */
+}
+
+body {
+    background-color: #212121;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 450px;
+    margin: 100px auto;
+    padding: 30px;
+    background-color: #333;
+    
+}
