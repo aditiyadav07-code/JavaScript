@@ -1,7 +1,7 @@
 * {
     margin: 0px;
     padding: 0px;
-    box-sizing: border-box;  /*keeps an element's total width and height locked at the exact size you set by forcing any padding and borders to push inward instead of making the box bigger. */
+    /*box-sizing: border-box;  /*keeps an element's total width and height locked at the exact size you set by forcing any padding and borders to push inward instead of making the box bigger. */
 }
 
 body {
@@ -12,8 +12,48 @@ body {
 
 .container {
     width: 450px;
-    margin: 100px auto;
+    margin: 65px auto;
     padding: 30px;
     background-color: #333;
-    
+    border-radius: 30px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+form p {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+input {
+    width: 100px;
+    height: 10px;
+    padding: 10px;
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#results {
+    margin-top: 25px;
+    font-size: 24px;
+    text-align: center;
+}
+
+#weight-guide {
+    margin-top: 35px;
+    line-height: 1.8;
+}
+
+#weight-guide h3 {
+    margin-bottom: 10px;
 }

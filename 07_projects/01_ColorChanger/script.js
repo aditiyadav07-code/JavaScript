@@ -5,11 +5,11 @@ buttons.forEach(function(button) {                    // Events: loops through b
     console.log(button);
     button.addEventListener('click', function(e) {    // Events: attaches a 'click' listener; 'e' is the event object
         console.log(e);
-        console.log(e.target);                        // Target (e.target): identifies the exact clicked button
+        console.log(e.target);                        // Target (e.target): identifies the exact clicked button -> Gives you the clicked HTML element
 
         // Styling: checks e.target.id and sets body.style.backgroundColor to match
         if(e.target.id === 'yellow') {
-            body.style.backgroundColor = e.target.id;
+            body.style.backgroundColor = e.target.id; // Gives you the ID of that element
         }
         if(e.target.id === 'red') {
             body.style.backgroundColor = e.target.id;
@@ -35,3 +35,7 @@ buttons.forEach(function(button) {                    // Events: loops through b
 //                 break;
 //             default:
 //                 break;
+
+// But why are there no statements after the first three cases?
+// This is called fall-through.
+// In JavaScript, when a matching case is found, execution continues through subsequent cases until it encounters a break or the switch ends.
