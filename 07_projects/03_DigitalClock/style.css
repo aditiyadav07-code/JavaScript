@@ -1,0 +1,44 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #212121;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+}
+
+#banner {
+    font-size: 25px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+#clock {
+    background-color: orange;
+    color: black;
+    padding: 25px 20px;
+    border-radius: 10px;
+    font-size: 40px;
+    min-width: 250px;
+    text-align: center;
+}
+
+
+/* 
+• display: flex;: Activates Flexbox layout, allowing you to easily align and space child elements inside the container.
+• flex-direction: column;: Stacks the child elements vertically (top to bottom) instead of the default horizontal row.
+• justify-content: center;: Centers the items along the main axis—since flex-direction is column, this centers them vertically.
+• align-items: center;: Centers the items along the cross axis—in a column layout, this centers them horizontally.
+• height: 100vh;: Sets the container's height to 100% of the browser's viewport (screen) height, giving the items a full screen to center within. 
+*/

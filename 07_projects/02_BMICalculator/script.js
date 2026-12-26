@@ -1,6 +1,6 @@
 const form = document.querySelector('form');
 
-// This use case will give you an empty value: 
+// This use case will give you an empty value: cause its empty here. no values as user did'nt submit the values.
 // const height = parseInt(document.querySelector('#height').value);
 // console.log(height);     o/p => NaN
 
@@ -12,16 +12,16 @@ form.addEventListener('submit', function(e) {
     const results = document.querySelector('#results');
 
     if(height === '' || height < 0 || isNaN(height)) {
-        results.innerHTML = `${height} is an Invalid height.`
+        results.innerHTML = `Please give a valid height ${height}.`
     }
     else if(weight === '' || weight < 0 || isNaN(weight)) {
-        results.innerHTML = `${weight} is an Invalid weight.`
+        results.innerHTML = `Please give a valid weight ${weight}.`
     }
     else {
         const bmi = (weight / ((height * height) / 10000)).toFixed(2);  // Number of digits after the decimal point = 2 => toFixed(2)
 
         // Show the result
-        results.innerHTML = `<span>${bmi}</span>`;
+        results.innerHTML = `<span>BMI : ${bmi}</span>`;
     }
 });
 
