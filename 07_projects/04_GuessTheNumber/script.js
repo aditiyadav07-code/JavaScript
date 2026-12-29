@@ -60,12 +60,15 @@ function checkGuess(guess) {
     }
 }
 
-function displayGuess(guess) {
-    //
+function displayGuess(guess) { // kinda like cleanup guesses
+    userInput.value = '';
+    guessSlot.innerHTML += `${guess}, `;
+    numGuess++;
+    remaining.innerHTML = `${11 - numGuess}`;
 }
 
 function displayMesssage(message) {
-    //
+    lowOrHi.innerHTML = `<h2>${message}</h2>`; // A function doesn't need to get its parameters from the same scope
 }
 
 function endGame() {
@@ -75,4 +78,3 @@ function endGame() {
 function newGame() {
     //
 }
-
