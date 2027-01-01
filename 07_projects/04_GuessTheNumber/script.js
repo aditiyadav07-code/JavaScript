@@ -1,5 +1,5 @@
 // console.log(parseInt(Math.random() * 100 + 1));
-const randomNumber = parseInt(Math.random() * 100 + 1);  //parseInt() removes the decimal part, giving a whole number
+let randomNumber = parseInt(Math.random() * 100 + 1);  //parseInt() removes the decimal part, giving a whole number
 
 const submit = document.querySelector('#subt');
 
@@ -9,7 +9,7 @@ const guessSlot = document.querySelector('.guesses');
 
 const remaining = document.querySelector('.lastResult');
 
-const lowOrHi = document.querySelector('.lowOrHigh');
+const lowOrHi = document.querySelector('.lowOrHi');
 
 const startOver = document.querySelector('.resultParas');
 
@@ -33,15 +33,15 @@ function validateGuess(guess) { // frequently used method
     if(isNaN(guess)) {
         alert('Please enter a valid number');
     } else if(guess < 1) {
-        alert('Please enter a number more than 1');
+        alert('Please enter a number greater than or equal to 1');
     } else if (guess > 100) {
-        alert('Please enter a number less than 100');
+        alert('Please enter a number less than or equal to 100');
     } else {
         prevGuess.push(guess);
 
         if(numGuess === 11) {
             displayGuess(guess);
-            displayMesssage(`Game Over. Random number was ${randomNumber}`);
+            displayMessage(`Game Over. Random number was ${randomNumber}`);
             endGame();
         } else {
             displayGuess(guess);
@@ -52,29 +52,48 @@ function validateGuess(guess) { // frequently used method
 
 function checkGuess(guess) {
     if(guess === randomNumber) {
-        displayMesssage(`You guessed it right`);
+        displayMessage(`You guessed it right!`);
+        endGame();
     } else if (guess < randomNumber) {
-        displayMesssage(`Number is TOO low`);
+        displayMessage(`Number is TOO low`);
     } else if (guess > randomNumber) {
-        displayMesssage(`Number is TOO high`);
+        displayMessage(`Number is TOO high`);
     }
 }
 
 function displayGuess(guess) { // kinda like cleanup guesses
     userInput.value = '';
     guessSlot.innerHTML += `${guess}, `;
-    numGuess++;
     remaining.innerHTML = `${11 - numGuess}`;
+    numGuess++;
 }
 
-function displayMesssage(message) {
+function displayMessage(message) {
     lowOrHi.innerHTML = `<h2>${message}</h2>`; // A function doesn't need to get its parameters from the same scope
 }
 
 function endGame() {
-    //
+    userInput.value = ''; // Clears any leftover text from the input field
+    userInput.setAttribute('disabled', ''); // Locks the input box so the user cannot type any more guesses
+    p.classList.add('button'); // Adds a 'button' CSS class to the <p> element to style it
+    p.innerHTML = '<h2 id="newGame">Start New Game</h2>';
+    startOver.appendChild(p); // Adds the new button onto the webpage inside the startOver container
+    playGame = false;
+    newGame();
 }
 
 function newGame() {
-    //
+    const newGameButton = document.querySelector('#newGame');
+    newGameButton.addEventListener('click', function(e) {
+        randomNumber = parseInt(Math.random() * 100 + 1);
+        prevGuess = [];
+        numGuess = 1;
+        guessSlot.innerHTML = '';
+        remaining.innerHTML = `${11 - numGuess}`;
+        userInput.removeAttribute('disabled');
+        startOver.removeChild(p);
+        lowOrHi.innerHTML = '';
+
+        playGame = true;
+    });
 }
