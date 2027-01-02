@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Event Object Properties</title>
+</head>
+<body>
+
+  <button id="btn">Click or Hover Me</button>
+  <input id="box" placeholder="Type a key here">
+
+  <script>
+    const btn = document.getElementById('btn');
+    const box = document.getElementById('box');
+
+    // Click event
+    btn.addEventListener('click', (e) => {
+      e.preventDefault(); // Blocks default browser action
+
+      console.log(e.type);             // Event name ("click")
+      console.log(e.timeStamp);        // Time in ms since page loaded
+      console.log(e.defaultPrevented); // true if preventDefault() ran
+
+      console.log(e.target);           // Exact element clicked
+      console.log(e.currentTarget);    // Element with the listener
+      console.log(e.srcElement);       // Deprecated alias for target
+
+      console.log(e.clientX, e.clientY); // Mouse X/Y inside browser window
+      console.log(e.screenX, e.screenY); // Mouse X/Y on physical monitor
+
+      console.log(e.altKey, e.ctrlKey, e.shiftKey); // Modifier keys (true/false)
+    });
+
+    // Mouseover event
+    btn.addEventListener('mouseover', (e) => {
+      console.log(e.toElement); // Deprecated: element pointer entered
+    });
+
+    // Keydown event
+    box.addEventListener('keydown', (e) => {
+      console.log(e.keyCode); // Deprecated numeric key code (use e.key)
+    });
+  </script>
+
+</body>
+</html>
